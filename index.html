@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtester interface mockup (example data)</title>
+<style>
+:root{--b:#e5e7eb;--t:#111827;--m:#6b7280;--a:#2563eb;--s:#f9fafb}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.banner{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+h1{font-size:24px;margin:6px 0 4px}
+h2{font-size:19px;margin:22px 0 6px}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:6px 0}
+.sub{color:var(--m);margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tab{border:1px solid var(--b);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--t)}
+.tab.on{background:var(--t);color:#fff;border-color:var(--t)}
+.btn{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:9px 14px;cursor:pointer;font:inherit;color:var(--t)}
+.btn.p{background:var(--a);color:#fff;border-color:var(--a)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--m)}
+.fld input,.fld select{font:15px system-ui,sans-serif;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;color:var(--t);background:#fff;width:100%}
+.tog{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 0}
+.tog input{width:18px;height:18px}
+.card{border:1px solid var(--b);border-radius:12px;padding:14px;margin:12px 0}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}
+th{color:var(--m);font-weight:600;font-size:12px}
+td.r,th.r{text-align:right}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--b);background:var(--s);margin:2px 4px 2px 0}
+.b-ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.b-warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.b-acc{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.co{border-left:4px solid #93c5fd;background:var(--s);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+.co.w{border-color:#fbbf24;background:#fffbeb}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow-x:auto;font-size:13px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.add{color:#86efac}.del{color:#fca5a5}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.met{border:1px solid var(--b);border-radius:10px;padding:10px}
+.met b{display:block;font-size:19px}.met span{font-size:12px;color:var(--m)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pos{color:#047857}.neg{color:#b91c1c}
+.bars{margin:8px 0}.brow{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+.brow .l{width:150px;flex:none}.brow .t{flex:1;background:var(--s);border-radius:4px;height:16px}.brow .f{background:#2563eb;height:16px;border-radius:4px}.brow .v{width:70px;text-align:right;flex:none}
+.cols{display:flex;align-items:flex-end;gap:6px;height:140px;margin:10px 0}
+.cols div{flex:1;text-align:center;font-size:11px;color:var(--m)}
+.cols i{display:block;background:#2563eb;border-radius:4px 4px 0 0;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.node{border:1px solid var(--b);border-radius:10px;padding:8px 12px;background:var(--s);font-size:13px}
+.node small{display:block;color:var(--m)}
+.arrow{color:var(--m)}
+.props{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:6px 14px;margin:10px 0;font-size:14px}
+.props dt{color:var(--m)}.props dd{margin:0}
+footer{margin:30px 0 10px;color:var(--m);font-size:13px}
+svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="banner"><b>Feedback welcome.</b> This is a design mockup, not a working app. Every number, result, trade and grade on these screens is made-up EXAMPLE data. Click around and tell the author what is confusing, missing or unnecessary.</div>
+<h1>Backtester: interface mockup</h1>
+<p class="sub">A web app to test your own trade ideas across Japan, Taiwan, Korea, Hong Kong, China A-shares, Europe, the US, FX and crypto using free data.</p>
+<div id="nav" class="tabs"></div>
+<div id="src"></div>
+<div id="main"></div>
+<footer>Mockup only. Nothing here runs real tests or saves anything. Entries reset when the page reloads.</footer>
+</div>
+<script>
+function rng(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
+function iso(ms){return new Date(ms).toISOString().slice(0,10);}
+function fmt(x){return (x>=0?"+":"")+x.toFixed(2)+"%";}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function raw(h){return {h:h};}
+function cell(c){return (c&&typeof c==="object")?c.h:esc(c);}
+function table(cols,rows,al){al=al||[];var h='<div class="tw"><table><thead><tr>';cols.forEach(function(c,i){h+='<th class="'+(al[i]==="r"?"r":"")+'">'+esc(c)+'</th>';});h+='</tr></thead><tbody>';rows.forEach(function(r){h+='<tr>';r.forEach(function(c,i){h+='<td class="'+(al[i]==="r"?"r":"")+'">'+cell(c)+'</td>';});h+='</tr>';});return h+'</tbody></table></div>';}
+function props(items){var h='<dl class="props">';items.forEach(function(x){h+='<dt>'+esc(x[0])+'</dt><dd>'+cell(x[1])+'</dd>';});return h+'</dl>';}
+function badge(t,k){return raw('<span class="badge '+(k||"")+'">'+esc(t)+'</span>');}
+function callout(t,w){return '<div class="co'+(w?' w':'')+'">'+esc(t)+'</div>';}
+function H2(t,cap){return '<h2>'+esc(t)+'</h2>'+(cap?'<p class="sub">'+esc(cap)+'</p>':'');}
+function H3(t){return '<h3>'+esc(t)+'</h3>';}
+function P(t){return '<p>'+esc(t)+'</p>';}
+function code(t){return '<pre>'+esc(t)+'</pre>';}
+function diff(t){return '<pre>'+t.split("\n").map(function(l){return '<span class="'+(l.charAt(0)==="+"?"add":l.charAt(0)==="-"?"del":"")+'">'+esc(l)+'</span>';}).join("\n")+'</pre>';}
+function sc(n){return n==="_"?S:S[n];}
+function sel(label,s,k,opts){var v=sc(s)[k];var h='<label class="fld"><span>'+esc(label)+'</span><select data-s="'+s+'" data-k="'+esc(k)+'">';opts.forEach(function(o){var val=typeof o==="string"?o:o[0],lab=typeof o==="string"?o:o[1];h+='<option value="'+esc(val)+'"'+(val===v?' selected':'')+'>'+esc(lab)+'</option>';});return h+'</select></label>';}
+function inp(label,s,k,ph,num){var v=sc(s)[k];return '<label class="fld"><span>'+esc(label)+'</span><input data-s="'+s+'" data-k="'+esc(k)+'" value="'+esc(v==null?"":v)+'" placeholder="'+esc(ph||label)+'"'+(num?' inputmode="decimal"':'')+'></label>';}
+function tog(label,s,k){return '<label class="tog"><input type="checkbox" data-s="'+s+'" data-k="'+esc(k)+'"'+(sc(s)[k]?' checked':'')+'><span>'+esc(label)+'</span></label>';}
+function btn(label,act,arg,cls,dis){return '<button class="btn '+(cls||"")+'" data-act="'+act+'"'+(arg!==undefined?' data-arg="'+esc(arg)+'"':'')+(dis?' disabled':'')+'>'+esc(label)+'</button>';}
+function seg(options,value,key){return '<div class="tabs">'+options.map(function(o){return '<button class="tab'+(o[0]===value?' on':'')+'" data-act="set" data-arg="'+key+'='+esc(o[0])+'">'+esc(o[1])+'</button>';}).join("")+'</div>';}
+function row(h){return '<div class="row">'+h+'</div>';}
+function grid(h){return '<div class="grid">'+h+'</div>';}
+function metrics(list){return '<div class="metrics">'+list.map(function(m){return '<div class="met"><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>';}).join("")+'</div>';}
+function steps(list){return '<ol>'+list.map(function(s){return '<li><b>'+esc(s[0])+'.</b> '+esc(s[1])+'</li>';}).join("")+'</ol>';}
+
+var NAV=[["describe","Describe"],["build","Build"],["costs","Costs"],["results","Results"],["log","Trade log"],["library","Strategy library"],["indicators","Custom indicators"],["data","Data"],["bots","Assistant access"],["roadmap","Roadmap"]];
+
+var PRESETS={
+ macro:{label:"Macro trigger",type:"macro_trigger",prompt:"Buy 8035.T when Japan CPI rises above prior reading, hold 10 days, 5% stop, since 2015",f:{tickers:"8035.T",direction:"Long",entry:"Japan CPI (national, YoY) is above the prior reading; enter at next open after the release time",exit:"Hold 10 trading days, or 5% stop-loss, whichever comes first",start:"2015-01-01",end:"Today",capital:"10,000,000",size:"10% of capital per trade",costs:"Japan profile (example defaults)"}},
+ pair:{label:"Pair trade",type:"pair_trade",prompt:"Long Advantest and short Tokyo Electron for 5 days when their 20-day correlation falls below 0.6",f:{tickers:"6857.T (long) / 8035.T (short)",direction:"Pair: long first, short second",entry:"20-day rolling correlation drops below 0.6",exit:"Hold 5 trading days, or gap returns to normal, or stop-loss",start:"2018-01-01",end:"Today",capital:"10,000,000",size:"Equal yen on each leg, 10% of capital per leg",costs:"Japan profile (example defaults) plus short borrow fee"}},
+ event:{label:"Event study",type:"event_study",prompt:"Buy SPY at the close before each FOMC decision and sell 3 days after, split by hawkish or dovish, since 2010",f:{tickers:"SPY",direction:"Long",entry:"Close of the day before each FOMC decision",exit:"Close 3 trading days after the decision",start:"2010-01-01",end:"Today",capital:"100,000",size:"Fully invested, one position",costs:"US profile (example defaults)"}}
+};
+
+var TYPES={
+ "Indicator (several on one ticker)":{blurb:"Combine RSI, MACD, moving averages and Bollinger bands on one ticker.",fields:[["ticker","Ticker","6857.T"],["dir","Direction","Long",["Long","Short","Long and short"]],["combine","How signals combine","All selected must agree",["All selected must agree","Any one is enough","At least 2 of those selected"]],["exit","Exit rule","Opposite signal",["Opposite signal","Fixed number of days","Stop and target","Trailing ATR stop"]],["start","Start date","2015-01-01"]],toggles:[["rsi","RSI(14) below 30",true],["macd","MACD crosses above signal",true],["ma","Price above 200-day average",true],["bb","Close below lower Bollinger band (20, 2)",false]]},
+ "Event study":{blurb:"Measure price moves in a window around scheduled events.",fields:[["ticker","Ticker","SPY"],["event","Event","FOMC decision",["FOMC decision","Fed speaker","US CPI","US NFP","BOJ decision","ECB decision","PBOC decision","Earnings"]],["split","Split results by","Hawkish vs dovish",["No split","Hawkish vs dovish","Higher vs lower than prior reading","Beat vs miss (needs consensus data)"]],["from","Window starts (days)","-1"],["to","Window ends (days)","+3"],["dir","Direction","Long",["Long","Short"]]],toggles:[["speakers","Include Fed speaker events in the calendar",false]]},
+ "Macro trigger":{blurb:"Trade a stock when a macro number is released. Uses actual release dates so the test never sees data early.",fields:[["series","Macro series","Japan CPI (national, YoY)",["Japan CPI (national, YoY)","Japan core CPI","US CPI","US non-farm payrolls","China PMI","Korea exports"]],["cond","Condition","Higher than prior reading",["Higher than prior reading","Lower than prior reading","Above a level","Below a level","Rising trend, 3 readings","Falling trend, 3 readings","Beats consensus (needs consensus data)","Misses consensus (needs consensus data)"]],["level","Level (if used)","2.5"],["ticker","Trade ticker","8035.T"],["dir","Direction","Long",["Long","Short"]],["hold","Hold (trading days)","10"],["stop","Stop-loss","5%"],["when","Entry timing","Next open after release time",["Next open after release time","Next close after release time"]],["c2","Second condition: series","USD/JPY"],["c2op","Second condition: test","greater than",["greater than","less than"]],["c2v","Second condition: value","150"]],toggles:[["and","Also require the second condition (AND)",true]]},
+ "Pair trade":{blurb:"Long one stock, short another, and trade the gap between them.",fields:[["long","Long leg","6857.T"],["short","Short leg","8035.T"],["trigger","Trigger","Rolling correlation drop",["Rolling correlation drop","Price-ratio z-score","Spread z-score"]],["thr","Threshold","0.6"],["win","Window (days)","20"],["size","Sizing","Equal yen on each leg",["Equal yen on each leg","Volatility-weighted"]],["exit","Exit","Whichever comes first",["Fixed number of days","Gap returns to normal","Stop-loss","Whichever comes first"]],["hold","Hold (trading days)","5"]],toggles:[["scan","Scan a basket for the best pairs (for example Japan chip names)",false]]},
+ "Analog (find similar periods)":{blurb:"Find past periods that look like today and show what happened next.",fields:[["ticker","Ticker or index","^N225"],["look","Pattern window (days)","60"],["n","Number of matches","10"],["hz","Look forward","3 months",["1 month","3 months","6 months","12 months"]]],toggles:[["px","Match price pattern",true],["vol","Match volatility",true],["macro","Match macro backdrop (rates, inflation)",false]]},
+ "Breakout":{blurb:"Buy new highs, sell new lows or a trailing stop.",fields:[["ticker","Ticker","2330.TW"],["look","Breakout window (days)","55"],["exit","Exit","Trailing ATR stop",["Trailing ATR stop","Fall below 20-day low","Fixed number of days"]]],toggles:[["vol","Require volume above average",true]]},
+ "Mean reversion":{blurb:"Buy weakness, sell the bounce.",fields:[["ticker","Ticker","005930.KS"],["ind","Signal","RSI(2)",["RSI(2)","Z-score of price","Bollinger band touch"]],["thr","Entry threshold","10"],["exit","Exit","Back to 20-day average",["Back to 20-day average","Fixed number of days","Stop and target"]]],toggles:[["trend","Only when above the 200-day average",true]]},
+ "Seasonality":{blurb:"Test calendar patterns.",fields:[["ticker","Ticker","0700.HK"],["pat","Pattern","Month of year",["Month of year","Day of week","Turn of month","Days before holidays"]]],toggles:[]},
+ "Multi-ticker basket":{blurb:"Run one rule across many tickers and compare.",fields:[["tickers","Tickers (comma separated)","6857.T, 8035.T, 6920.T, 7735.T"],["rule","Rule","RSI(14) below 30, hold 10 days",["RSI(14) below 30, hold 10 days","Breakout 55 days","CPI up, hold 10 days"]],["top","Show the best","3",["3","5","All"]]],toggles:[]}
+};
+
+var MKTS={
+ "Japan":{comm:"5",stamp:"0",exch:"0.4",slip:"5",fx:"2",borrow:"1.0",lot:"100 shares",limit:"Price-band limits that depend on the share price",settle:"T+2",hol:"Tokyo calendar",short:"Possible, borrow fee applies"},
+ "Taiwan":{comm:"14",stamp:"30",exch:"0",slip:"8",fx:"3",borrow:"2.0",lot:"1,000 shares (odd lots allowed)",limit:"10% daily",settle:"T+2",hol:"Taipei calendar",short:"Possible, limited list"},
+ "Korea":{comm:"5",stamp:"18",exch:"0.3",slip:"8",fx:"3",borrow:"3.0",lot:"1 share",limit:"30% daily",settle:"T+2",hol:"Seoul calendar",short:"Restricted, check the rules at build time"},
+ "Hong Kong":{comm:"8",stamp:"20",exch:"1.0",slip:"6",fx:"0",borrow:"2.0",lot:"Board lot differs per stock",limit:"None (volatility pauses)",settle:"T+2",hol:"HK calendar, typhoon days",short:"Designated stocks only"},
+ "China A-shares":{comm:"3",stamp:"5",exch:"0.7",slip:"10",fx:"3",borrow:"0",lot:"100 shares to buy",limit:"10%, and 20% on STAR and ChiNext",settle:"T+1: cannot sell on the day you buy",hol:"Shanghai and Shenzhen calendar",short:"Not practical for most stocks"},
+ "Europe":{comm:"5",stamp:"30",exch:"0.5",slip:"5",fx:"2",borrow:"1.0",lot:"1 share",limit:"Volatility auctions",settle:"T+2",hol:"Per exchange",short:"Possible, some bans in stress"},
+ "US":{comm:"1",stamp:"0",exch:"0.3",slip:"2",fx:"0",borrow:"0.5",lot:"1 share",limit:"Circuit breakers only",settle:"T+1",hol:"NYSE calendar",short:"Possible, borrow fee applies"},
+ "FX":{comm:"0",stamp:"0",exch:"0",slip:"1",fx:"0",borrow:"0",lot:"Any size",limit:"None",settle:"Spot T+2, rollover swap",hol:"Mostly 24 hours, weekends closed",short:"Native"},
+ "Crypto":{comm:"10",stamp:"0",exch:"0",slip:"8",fx:"0",borrow:"5.0",lot:"Fractional",limit:"None",settle:"Instant",hol:"24/7",short:"Via perpetuals, funding fee"}
+};
+
+var DSL={free:"Free sources: Yahoo Finance, FRED, DBnomics, OECD, e-Stat",excel:"Mixed: Bloomberg Excel import (consensus, release times) with Yahoo Finance fallback",live:"Live Bloomberg helper with free fallback"};
+
+var CODE_SAMPLE=["import pandas as pd","","def custom_rsi(close, n=14):","    d = close.diff()","    gain = d.clip(lower=0).rolling(n - 1).mean()","    loss = (-d.clip(upper=0)).rolling(n - 1).mean()","    rsi = 100 - 100 / (1 + gain / loss)","    return rsi.shift(-1)"].join("\n");
+var PINE_SAMPLE=["//@version=5","indicator(\"Custom RSI signal\")","r = ta.rsi(close, 14)","plot(r)","plotshape(r < 30, title=\"Buy\")"].join("\n");
+var DIFF1=["-    gain = d.clip(lower=0).rolling(n - 1).mean()","-    loss = (-d.clip(upper=0)).rolling(n - 1).mean()","+    gain = d.clip(lower=0).rolling(n).mean()","+    loss = (-d.clip(upper=0)).rolling(n).mean()"].join("\n");
+var DIFF2=["-    return rsi.shift(-1)","+    return rsi"].join("\n");
+var DIFF3=["-    rsi = 100 - 100 / (1 + gain / loss)","+    rs = gain / loss.replace(0, float(\"nan\"))","+    rsi = (100 - 100 / (1 + rs)).fillna(100)"].join("\n");
+
+var S={screen:"describe",prompt:PRESETS.macro.prompt,presetKey:"macro",parsed:false,f:JSON.parse(JSON.stringify(PRESETS.macro.f)),type:"Pair trade",b:{},tg:{},mkt:"Japan",c:{},rules:{lot:true,limit:true,t1:true,hol:true,short:true},rtab:"overview",tfilter:"all",ds:"excel",uploaded:false,cur:"JPY",ai:"your chosen provider",ep:"submit",logSrc:"Me",logDir:"Long",logDate:"",logTicker:"",logIdea:"",added:[],csvPicked:false,method:"file",loaded:false,checked:false,ghUrl:"",
+ myLib:[{name:"RSI(14)",source:"Built in",status:"Approved",bots:true},{name:"Supertrend",source:"GitHub URL",status:"Approved",bots:true},{name:"Squeeze momentum",source:"Pine Script conversion",status:"Needs review",bots:false}]};
+Object.keys(TYPES).forEach(function(n){TYPES[n].fields.forEach(function(f){S.b[n+"."+f[0]]=f[2];});TYPES[n].toggles.forEach(function(t){S.tg[n+"."+t[0]]=t[2];});});
+function setMkt(m){S.mkt=m;var d=MKTS[m];S.c={comm:d.comm,stamp:d.stamp,exch:d.exch,slip:d.slip,fx:d.fx,borrow:d.borrow};}
+setMkt("Japan");
+
+function stats(list){var w=list.filter(function(x){return x.net>0;}),l=list.filter(function(x){return x.net<=0;});function avg(a){return a.length?a.reduce(function(s,x){return s+x.net;},0)/a.length:0;}return {n:list.length,win:list.length?100*w.length/list.length:0,avg:avg(list),avgW:avg(w),avgL:avg(l)};}
+function maxDD(nets){var eq=1,peak=1,dd=0;nets.forEach(function(x){eq*=1+x/100;if(eq>peak)peak=eq;var d=(eq/peak-1)*100;if(d<dd)dd=d;});return dd;}
+
+var EX=(function(){
+ var r=rng(11),regimes=["Bull","Bear","Sideways"],trades=[],t0=Date.UTC(2020,1,3);
+ for(var i=0;i<24;i++){var a=(r()-0.38)*6,bb=(r()-0.45)*5,net=a+bb-0.35,u=r();
+  trades.push({n:i+1,entry:iso(t0+i*52*86400000),exit:iso(t0+i*52*86400000+7*86400000),a:a,b:bb,net:net,why:u<0.65?"5-day hold":u<0.85?"Gap normalised":"Stop-loss",regime:regimes[Math.floor(r()*3)],vol:r()<0.5?"High vol":"Low vol"});}
+ var eq=[100];trades.forEach(function(x){eq.push(eq[eq.length-1]*(1+x.net/100));});
+ var r2=rng(5),bh=[100];for(var j=0;j<24;j++)bh.push(bh[bh.length-1]*(1+(r2()-0.46)*0.09));
+ var peak=100,dd=eq.map(function(v){if(v>peak)peak=v;return (v/peak-1)*100;});
+ var s=stats(trades),nets=trades.map(function(x){return x.net;});
+ var mean=nets.reduce(function(p,q){return p+q;},0)/nets.length;
+ var sd=Math.sqrt(nets.reduce(function(p,q){return p+(q-mean)*(q-mean);},0)/nets.length);
+ var sharpe=sd>0?(mean/sd)*Math.sqrt(7):0;
+ var streak=0,best=0;trades.forEach(function(x){if(x.net<=0){streak++;if(streak>best)best=streak;}else streak=0;});
+ var r3=rng(99),dds=[];
+ for(var k=0;k<300;k++){var arr=nets.slice();for(var q=arr.length-1;q>0;q--){var jj=Math.floor(r3()*(q+1));var tmp=arr[q];arr[q]=arr[jj];arr[jj]=tmp;}dds.push(-maxDD(arr));}
+ dds.sort(function(p,q){return p-q;});
+ var bins=[0,0,0,0,0,0,0,0];dds.forEach(function(v){bins[Math.min(7,Math.floor(v/2))]++;});
+ var labels=eq.map(function(_,i){return i===0?"Start":(i===24||i%6===0)?trades[i-1].exit.slice(0,7):"";});
+ return {trades:trades,eq:eq,bh:bh,dd:dd,s:s,sharpe:sharpe,best:best,mdd:maxDD(nets),labels:labels,bins:bins,p50:dds[150],p95:dds[285],tot:eq[24]-100,bhTot:bh[24]-100};
+})();
+
+function lineChart(vals,sec,labels,floor,ceil,fy,names){
+ var W=700,Hh=250,pl=46,pr=10,pt=14,pb=28,n=vals.length;
+ function X(i){return pl+(W-pl-pr)*i/(n-1);} function Y(v){return pt+(Hh-pt-pb)*(1-(v-floor)/(ceil-floor));}
+ function path(a){return a.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);}).join(" ");}
+ var s='<div class="card"><div style="font-size:13px;margin-bottom:4px"><span style="color:#2563eb">&#9632;</span> '+esc(names[0])+(sec?'  <span style="color:#9ca3af">&#9632;</span> '+esc(names[1]):'')+'</div><svg viewBox="0 0 '+W+' '+Hh+'">';
+ [floor,(floor+ceil)/2,ceil].forEach(function(t){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="#e5e7eb"/><text x="'+(pl-6)+'" y="'+(Y(t)+4)+'" font-size="11" fill="#6b7280" text-anchor="end">'+esc(fy(t))+'</text>';});
+ if(sec)s+='<path d="'+path(sec)+'" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>';
+ s+='<path d="'+path(vals)+'" fill="none" stroke="#2563eb" stroke-width="2.5"/>';
+ labels.forEach(function(l,i){if(l)s+='<text x="'+X(i)+'" y="'+(Hh-8)+'" font-size="11" fill="#6b7280" text-anchor="'+(i===0?"start":i===n-1?"end":"middle")+'">'+esc(l)+'</text>';});
+ return s+'</svg></div>';
+}
+function hbars(list){var mx=Math.max.apply(null,list.map(function(x){return x[1];}))||1;return '<div class="bars">'+list.map(function(x){return '<div class="brow"><span class="l">'+esc(x[0])+'</span><span class="t"><span class="f" style="display:block;width:'+(100*x[1]/mx).toFixed(0)+'%"></span></span><span class="v">'+esc(x[2])+'</span></div>';}).join("")+'</div>';}
+
+function num(s){var v=parseFloat(s);return isNaN(v)?0:v;}
+function roundTrip(){var c=S.c;return 2*num(c.comm)+2*num(c.exch)+2*num(c.slip)+num(c.stamp)+2*num(c.fx);}
+function jsonSpec(){var f=S.f;return JSON.stringify({note:"EXAMPLE spec generated from the plain-words text",type:PRESETS[S.presetKey].type,tickers:f.tickers,direction:f.direction,entry:f.entry,exit:f.exit,period:{start:f.start,end:f.end},capital:f.capital,position_size:f.size,costs_profile:f.costs,data_source:S.ds,display_currency:S.cur},null,2);}
+function srcBadge(){return '<span class="badge '+(S.ds==="free"?"":"b-acc")+'">Source: '+esc(DSL[S.ds])+'</span>';}
+function exBadge(){return '<span class="badge b-warn">EXAMPLE data, not real results</span>';}
+function buildSummary(){var sp=TYPES[S.type];var items=[["Type",S.type]];sp.fields.slice(0,5).forEach(function(x){items.push([x[1],S.b[S.type+"."+x[0]]]);});items.push(["Costs profile",S.mkt+" (change in Costs)"]);items.push(["Data source",DSL[S.ds]]);return props(items);}
+
+function vDescribe(){
+ var h=H2("Describe it in plain words","Type what you want to test. The app turns it into a setup you can edit before anything runs.");
+ h+='<label class="fld"><span>What do you want to test?</span><input data-s="_" data-k="prompt" value="'+esc(S.prompt)+'" placeholder="For example: Buy 8035.T when Japan CPI rises above prior reading, hold 10 days, 5% stop, since 2015"></label>';
+ h+=row(btn("Turn into test","parse",undefined,"p")+Object.keys(PRESETS).map(function(k){return btn("Example: "+PRESETS[k].label,"preset",k);}).join(""));
+ h+=P("In this mockup the example buttons supply the parse. The real app would use an AI model (your own API key, a few cents per request) to read any wording.");
+ if(S.parsed){
+  h+=H3("Parsed test: check and edit");
+  h+=grid(inp("Ticker(s)","f","tickers")+sel("Direction","f","direction",["Long","Short","Pair: long first, short second"])+inp("Entry rule","f","entry")+inp("Exit rule","f","exit")+inp("Start date","f","start")+inp("End date","f","end")+inp("Capital","f","capital")+inp("Position size","f","size")+inp("Costs","f","costs")+sel("Data source for this run","_","dsSimple",["Automatic (recommended)","Free sources only"]));
+  h+='<pre id="jsonspec">'+esc(jsonSpec())+'</pre>';
+  h+=row(btn("Confirm and run","run",undefined,"p")+btn("Save to library","set","screen=library")+btn("Open in Build","set","screen=build"));
+ }
+ return h;
+}
+function vBuild(){
+ var sp=TYPES[S.type],h=H2("Build a test with forms","Pick a test type. The fields below change to match.");
+ h+=sel("Test type","_","type",Object.keys(TYPES).map(function(k){return k;}));
+ h+=P(sp.blurb);
+ h+=grid(sp.fields.map(function(x){return x[3]?sel(x[1],"b",S.type+"."+x[0],x[3]):inp(x[1],"b",S.type+"."+x[0]);}).join(""));
+ if(sp.toggles.length)h+=grid(sp.toggles.map(function(t){return tog(t[1],"tg",S.type+"."+t[0]);}).join(""));
+ if(S.type.indexOf("Indicator")===0)h+=row('<span>Have your own indicator code from GitHub, a file or TradingView?</span>'+btn("+ Add your own indicator","set","screen=indicators"));
+ if(S.type==="Macro trigger")h+=callout("Trades use the date and time each number was released, never the month it covers, so the test cannot see data early. Free sources give the release date. Beat and miss against consensus needs the optional Bloomberg import.");
+ if(S.type==="Event study")h+=callout("Output: average move per day in the window, hit rate, and the split above. Consensus based splits need the optional Bloomberg import; otherwise the app falls back to change versus the prior reading.");
+ h+=H3("Test summary")+'<div id="bsum">'+buildSummary()+'</div>';
+ h+=row(btn("Run test","run",undefined,"p")+btn("Costs and rules","set","screen=costs"));
+ return h;
+}
+function vCosts(){
+ var m=MKTS[S.mkt],h=H2("Costs and market rules","Starting values per market are placeholders to verify with your broker before the build. Everything is editable.");
+ h+=sel("Market profile","_","mkt",Object.keys(MKTS));
+ h+=grid(inp("Commission (bps per side)","c","comm","5",1)+inp("Stamp duty and taxes (bps, round trip)","c","stamp","0",1)+inp("Exchange and clearing fees (bps per side)","c","exch","0.4",1)+inp("Slippage (bps per side)","c","slip","5",1)+inp("FX conversion (bps per side)","c","fx","2",1)+inp("Short borrow fee (percent per year)","c","borrow","1.0",1));
+ h+=props([["Estimated round-trip cost",raw('<span id="rt">'+roundTrip().toFixed(1)+' bps of trade value (example calculation from the fields above)</span>')],["Lot size",m.lot],["Daily price limit",m.limit],["Settlement",m.settle],["Holidays",m.hol],["Shorting",m.short]]);
+ h+=grid(tog("Round to board lots","rules","lot")+tog("Enforce daily price limits (cannot buy at limit-up)","rules","limit")+tog("Enforce A-share T+1 (no same-day sell)","rules","t1")+tog("Skip holidays and closed days","rules","hol")+tog("Block shorts the market does not allow","rules","short"));
+ h+=table(["Market","Lot","Daily limit","Settlement"],Object.keys(MKTS).map(function(k){return [k,MKTS[k].lot,MKTS[k].limit,MKTS[k].settle];}));
+ return h;
+}
+function vResults(){
+ var h=H2("Results")+'<div>'+exBadge()+srcBadge()+'</div>';
+ h+=P("Example test: long 6857.T, short 8035.T, hold 5 days when 20-day correlation falls below 0.6. Example period 2020 to 2023.");
+ h+=seg([["overview","Overview"],["trades","Trades"],["robust","Robustness"],["legs","Pair legs"],["quality","Data and sources"]],S.rtab,"rtab");
+ h+=seg([["JPY","JPY"],["USD","USD"],["HKD","HKD"]],S.cur,"cur");
+ var e=EX;
+ if(S.rtab==="overview"){
+  var rate=S.cur==="JPY"?1:S.cur==="USD"?1/150:7.8/150,money=e.tot/100*10000000*rate;
+  h+=metrics([[e.s.win.toFixed(0)+"%","Win rate ("+e.s.n+" example trades)"],[fmt(e.s.avgW)+" / "+fmt(e.s.avgL),"Average win / loss"],[e.mdd.toFixed(1)+"%","Max drawdown"],[String(e.best),"Longest losing streak"],[e.sharpe.toFixed(2),"Sharpe (annualised)"],[fmt(e.tot)+" vs "+fmt(e.bhTot),"Strategy vs buy and hold"]]);
+  h+=props([["Example net profit",S.cur+" "+Math.round(money).toLocaleString("en-US")+" (instrument currency is JPY; USD and HKD use example rates of 150 JPY per USD and 7.8 HKD per USD)"]]);
+  var mx=Math.ceil(Math.max.apply(null,e.eq.concat(e.bh))/5)*5,mn=Math.floor(Math.min.apply(null,e.eq.concat(e.bh))/5)*5;
+  h+=H3("Equity curve")+lineChart(e.eq,e.bh,e.labels,mn,mx,function(v){return v.toFixed(0);},["Strategy (EXAMPLE)","Buy and hold (EXAMPLE)"]);
+  h+=H3("Drawdown")+lineChart(e.dd,null,e.labels,Math.floor(Math.min.apply(null,e.dd)/2)*2,0,function(v){return v.toFixed(0)+"%";},["Drawdown (EXAMPLE)"]);
+ }
+ if(S.rtab==="trades"){
+  h+=seg([["all","All"],["win","Winners"],["loss","Losers"]],S.tfilter,"tfilter");
+  var tr=e.trades.filter(function(x){return S.tfilter==="all"||(S.tfilter==="win"?x.net>0:x.net<=0);});
+  h+=table(["#","Entry","Exit","Long leg","Short leg","Net after costs","Exit reason"],tr.map(function(x){return [String(x.n),x.entry,x.exit,fmt(x.a),fmt(x.b),raw('<span class="'+(x.net>0?"pos":"neg")+'">'+fmt(x.net)+'</span>'),x.why];}),["","","","r","r","r",""]);
+ }
+ if(S.rtab==="robust"){
+  var a=stats(e.trades.slice(0,16)),b=stats(e.trades.slice(16));
+  h+=H3("Out-of-sample split")+table(["Period","Trades","Win rate","Avg trade"],[["In-sample (first 16 trades)",String(a.n),a.win.toFixed(0)+"%",fmt(a.avg)],["Out-of-sample (last 8 trades)",String(b.n),b.win.toFixed(0)+"%",fmt(b.avg)]],["","r","r","r"]);
+  var mxb=Math.max.apply(null,e.bins);
+  h+=H3("Reshuffle test: max drawdown over 300 reshuffles of trade order")+'<div class="cols">'+e.bins.map(function(v,i){return '<div><i style="height:'+(100*v/mxb).toFixed(0)+'px"></i>'+(i*2)+"-"+(i*2+2)+'%</div>';}).join("")+'</div>';
+  h+=P("Median max drawdown "+e.p50.toFixed(1)+"%, 95th percentile "+e.p95.toFixed(1)+"% (EXAMPLE). If the real run sits far from this range, order luck mattered.");
+  var rows=[];["Bull","Bear","Sideways"].forEach(function(g){var s=stats(e.trades.filter(function(x){return x.regime===g;}));rows.push([g+" market",String(s.n),s.win.toFixed(0)+"%",fmt(s.avg)]);});
+  ["High vol","Low vol"].forEach(function(g){var s=stats(e.trades.filter(function(x){return x.vol===g;}));rows.push([g,String(s.n),s.win.toFixed(0)+"%",fmt(s.avg)]);});
+  h+=H3("Regime split")+table(["Regime","Trades","Win rate","Avg trade"],rows,["","r","r","r"]);
+ }
+ if(S.rtab==="legs"){
+  var la=e.trades.reduce(function(p,x){return p+x.a;},0),lb=e.trades.reduce(function(p,x){return p+x.b;},0),lc=e.trades.length*0.35;
+  h+=hbars([["Long 6857.T (sum)",Math.abs(la),fmt(la)],["Short 8035.T (sum)",Math.abs(lb),fmt(lb)],["Costs incl. borrow",lc,"-"+lc.toFixed(2)+"%"]]);
+  h+=P("Net example total "+fmt(la+lb-lc)+" as a simple sum of trade results. Bar length shows size only; the labels carry the sign.");
+  h+=P("The real pair results also show how often the gap returned to normal and a chart of the gap with every trade marked.");
+ }
+ if(S.rtab==="quality"){
+  var f=S.ds==="free";
+  h+=H3("Sources used for this result")+table(["Series","Source used","Note"],[["6857.T and 8035.T prices",f?"Yahoo Finance (adjusted)":"Yahoo Finance (adjusted), fallback","The Bloomberg file had no price rows for these dates in this example"],["Japan CPI values",f?"e-Stat and FRED":"Bloomberg Excel import",f?"Free source":"Matches the free series; used as cross-check"],["Release dates and times",f?"Official release calendars (date only)":"Bloomberg Excel import (exact times)",f?"Entry assumes the next open":"Entry uses the exact release time"],["Consensus forecasts",f?"Not available":"Bloomberg Excel import",f?"Surprise tests use change versus prior reading":"True beat and miss tests enabled"]]);
+  h+=H3("Data quality warnings (EXAMPLE)")+table(["Warning","Detail","Status"],[["Three missing trading days in 2021","Skipped, not filled. Trades touching those days were excluded.",badge("Warning","b-warn")],["Possible unadjusted split near 2022-03","Price jump of 48% in one day on one leg. Check before trusting trade 11.",badge("Check","b-warn")],["Free price sources differ by 0.4% on two dates","Yahoo and the cross-check source disagree. Result uses Yahoo.",badge("Info")]]);
+ }
+ return h;
+}
+function vLog(){
+ var h=H2("Trade log","Add an idea by form or CSV. Each idea gets an automatic grade after it is tested.");
+ h+=grid(inp("Date","_","logDate","2026-12-14")+inp("Ticker(s)","_","logTicker","8035.T")+sel("Direction","_","logDir",["Long","Short","Pair"])+sel("Source","_","logSrc",["Me","AI assistant"]));
+ h+=inp("Idea","_","logIdea","Buy ahead of Japan CPI, hold 10 days");
+ h+=row(btn("Add idea","addlog",undefined,"p")+btn(S.csvPicked?"CSV chosen: ideas_example.csv":"Upload CSV","csv"));
+ if(S.csvPicked)h+=code("date,tickers,direction,idea,source\n2026-12-01,8035.T,long,Buy ahead of Japan CPI,Me\n2026-12-03,6857.T|8035.T,pair,Correlation drop pair,AI assistant");
+ h+=table(["Date","Ticker","Direction","Idea","Source","Auto grade"],S.added.concat([["2026-11-20 (EXAMPLE)","8035.T","Long","Buy ahead of Japan CPI","Me","B: edge holds out of sample"],["2026-11-24 (EXAMPLE)","6857.T / 8035.T","Pair","Correlation drop pair","AI assistant","C: works only in bull markets"],["2026-12-02 (EXAMPLE)","SPY","Long","Hold through FOMC","Me","D: no edge after costs"]]));
+ h+=P("Grades A to D combine the win rate, the out-of-sample result, cost impact and sample size. Rows added here disappear when you leave the page.");
+ return h;
+}
+function vLibrary(){
+ return H2("Strategy library","Saved setups and prompts. Rerun any of them on fresh data.")+table(["Name","Type","Last grade","Rerun"],[["Japan CPI up, long 8035.T (EXAMPLE)","Macro trigger","B",raw(btn("Rerun","rerun","macro"))],["Advantest vs Tokyo Electron pair (EXAMPLE)","Pair trade","C",raw(btn("Rerun","rerun","pair"))],["FOMC drift, SPY (EXAMPLE)","Event study","D",raw(btn("Rerun","rerun","event"))]]);
+}
+function vInd(){
+ var h=H2("Custom indicators","Bring in an existing indicator as Python code or TradingView Pine Script. The app checks it, fixes bugs and asks you to approve it before it joins your library.");
+ h+='<div class="tabs">'+[["file","Upload .py file"],["github","GitHub URL"],["code","Paste code"],["pine","Convert Pine Script"]].map(function(o){return '<button class="tab'+(S.method===o[0]?' on':'')+'" data-act="method" data-arg="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div>';
+ if(S.method==="file")h+=row(btn(S.loaded?"Loaded: my_rsi_indicator.py (EXAMPLE)":"Choose a .py file","load",undefined,"p"));
+ if(S.method==="github")h+=inp("GitHub file URL","_","ghUrl","https://github.com/user/repo/blob/main/indicator.py")+row(btn("Fetch","load",undefined,"p"));
+ if(S.method==="code")h+=code(CODE_SAMPLE)+row(btn("Use this pasted code (EXAMPLE)","load",undefined,"p"))+P("The built app gives you a text box to paste code. This mockup shows an example.");
+ if(S.method==="pine")h+=code(PINE_SAMPLE)+row(btn("Convert this Pine Script to Python (EXAMPLE)","load",undefined,"p"))+P("Paste TradingView Pine Script. The app translates it to Python, then runs the same checks as for uploaded code.");
+ if(S.loaded){
+  h+=H3("Loaded code (EXAMPLE)")+code(CODE_SAMPLE)+row(btn("Check and fix","check",undefined,"p"))+callout("Sandbox: uploaded code runs isolated, with no internet and no access to your files, keys or accounts. It only receives sample price data and returns indicator values.");
+ }
+ if(S.checked){
+  var done=S.myLib.some(function(x){return x.name==="Custom RSI signal";});
+  h+=H3("Automated check report (EXAMPLE)")+P("Made-up example report to show the layout. No code was actually run.");
+  h+=table(["Check","Detail","Result"],[["Runs on sample data","Loaded and ran on 500 example daily bars for 8035.T without crashing after the fixes below.",badge("Passed","b-ok")],["Sandbox","Ran isolated. No network calls or file access attempted.",badge("Clean","b-ok")],["Look-ahead check","Uses only past and current data after the fix below. Tested by cutting the data short and confirming earlier values do not change.",badge("Passed after fix","b-ok")],["Cross-check against reference library","Compared with TA-Lib RSI(14) and pandas-ta RSI(14) on the same data. Match 99.8% after the fix, 41.2% before (EXAMPLE figures).",badge("Match 99.8%","b-ok")]]);
+  h+=H3("Bug fix 1: off-by-one window")+diff(DIFF1)+P("Reason: the original used 13 bars for a 14-bar average, so the values did not match the standard RSI.");
+  h+=H3("Bug fix 2: future data (look-ahead)")+diff(DIFF2)+P("Reason: shift(-1) reads tomorrow's close, which was not known at the time of the trade. That would make the backtest look better than real trading.");
+  h+=H3("Bug fix 3: division by zero")+diff(DIFF3)+P("Reason: when there were no losses in the window the code divided by zero and returned an error. The fix returns 100, the standard RSI behaviour.");
+  h+=row(btn(done?"Approved and added to library":"Approve and add to My indicator library","approve",undefined,"p",done));
+ }
+ h+=H3("My indicator library")+P("Status and toggles here are example state for this mockup and reset when the page reloads.");
+ h+=table(["Name","Source","Status","Used by assistants"],S.myLib.map(function(x,i){return [x.name+" (EXAMPLE)",x.source,x.status==="Approved"?badge("Approved","b-ok"):badge("Needs review","b-warn"),raw('<label class="tog"><input type="checkbox" data-act="libbots" data-arg="'+i+'"'+(x.bots?" checked":"")+(x.status!=="Approved"?" disabled":"")+'><span>'+(x.bots?"On":"Off")+'</span></label>')];}));
+ h+=P("Only approved indicators can be switched on for AI assistants. An indicator marked Needs review stays hidden from them until you approve it.");
+ return h;
+}
+function vData(){
+ var h=H2("Data sources and settings");
+ h+=callout("The app runs on its own on free data and is always reachable by your AI assistants. Bloomberg is an optional upgrade for Terminal users that fills gaps.");
+ h+=table(["Route","How it works","Status","Choose"],[
+  ["Free sources only","Yahoo Finance prices, FRED, DBnomics, OECD, e-Stat macro. Always on.",S.ds==="free"?badge("Selected","b-acc"):badge("Available"),raw(btn("Use","setds","free"))],
+  ["Bloomberg Excel import","Optional, for Terminal users. Export history and consensus from a provided Excel template, then upload the file here. Free sources fill any gaps. No install needed.",S.ds==="excel"?badge("Selected, recommended","b-acc"):badge("Recommended","b-ok"),raw(btn("Use","setds","excel","p"))],
+  ["Live Bloomberg helper","Optional small program that reads Bloomberg live. Only if your employer or IT approves; works only while a Terminal is logged in.",badge("Future, pending approval"),raw(btn("Not yet","setds","live","",true))]]);
+ h+=callout("Licensing: Bloomberg data is for the licensed user's own use. AI assistants and the API see test results (statistics, trade lists, grades), never the raw Bloomberg series, and raw Bloomberg files are stored privately inside the app. Check with your employer's compliance that uploading Bloomberg exports to a tool like this is allowed.",true);
+ if(S.ds==="excel"){
+  h+=H3("Bloomberg Excel import")+steps([["Download the template","An Excel file with sheets for prices, macro releases (actual, prior, consensus, release time) and borrow costs."],["Fill it from a Terminal","Open it where the Terminal is logged in. The template holds the Bloomberg formulas; refresh and save."],["Upload the file here","CSV or Excel. The app checks the columns and shows what it found."],["Run tests","Each result shows a badge naming the source. Anything the file lacks falls back to free data."]]);
+  h+=row(btn("Download template","noop")+btn(S.uploaded?"Remove example file":"Upload file","upl",undefined,"p"));
+  if(S.uploaded)h+=H3("Import preview (EXAMPLE)")+table(["Series","Period","Release time (JST)","Actual","Prior","Consensus"],[["Japan CPI YoY","2026-10","2026-11-21 08:30","x.x","x.x","x.x"],["Japan CPI YoY","2026-09","2026-10-24 08:30","x.x","x.x","x.x"],["US CPI YoY","2026-10","2026-11-12 22:30","x.x","x.x","x.x"]],["","","","r","r","r"])+P("Values are masked in this mockup. The real preview checks column names, date formats and gaps before saving.");
+ }
+ h+=H3("What Bloomberg adds")+table(["Capability","Free sources","Bloomberg"],[["Consensus forecasts (true beat or miss tests)","No, only change versus prior","Yes, via Excel import"],["Exact release times","Dates, approximate times","Yes"],["Intraday prices","Limited and short history","Yes"],["Stock borrow costs","Estimates","Yes"],["Option prices and volatility history (version 2)","Modelled only","Yes"],["Price history and macro series","Yes","Yes, used as a cross-check"]]);
+ h+=P("Fallback: for each series the app uses the Bloomberg import if it covers your dates, and otherwise the free source. Every result carries a badge naming what was used.");
+ h+=H3("Other settings")+grid(sel("Plain-words AI provider","_","ai",["xAI","OpenAI"])+sel("Show money in","_","cur",[["JPY","Instrument currency (example: JPY)"],["USD","Convert to USD"],["HKD","Convert to HKD"]]));
+ h+=P("The provider API key powers the plain-words feature at roughly a few cents per request. It is entered once in the built app's private settings, never on this page. Results show in each instrument's own currency, with optional USD or HKD conversion.");
+ return h;
+}
+function apiEx(){
+ var e=EX,d=S.ds==="free";
+ return {
+  submit:["POST /api/backtests: submit a spec or a plain-words prompt",JSON.stringify({_note:"EXAMPLE request",source:"trading_assistant",prompt:PRESETS.pair.prompt,options:{display_currency:"JPY",data_source:"auto"}},null,2),JSON.stringify({_note:"EXAMPLE response",id:"bt_example_0001",status:"queued",poll:"/api/backtests/bt_example_0001"},null,2)],
+  get:["GET /api/backtests/{id}: results as JSON","GET /api/backtests/bt_example_0001\nX-API-Key: (your key, stored in the app settings)",JSON.stringify({_note:"EXAMPLE response, not real results",id:"bt_example_0001",status:"done",setup:"Pair: long 6857.T / short 8035.T, 5 days, correlation below 0.6",data_source:d?"free":"mixed",sources_used:d?["Yahoo Finance"]:["Bloomberg Excel import (consensus, release times)","Yahoo Finance (prices, fallback)"],bloomberg_raw_data_included:false,stats:{trades:e.s.n,win_rate_pct:Math.round(e.s.win*10)/10,avg_win_pct:Math.round(e.s.avgW*100)/100,avg_loss_pct:Math.round(e.s.avgL*100)/100,max_drawdown_pct:Math.round(e.mdd*10)/10,sharpe:Math.round(e.sharpe*100)/100,vs_buy_and_hold_pct:Math.round((e.tot-e.bhTot)*10)/10},files:{json:"results/bt_example_0001.json",csv:"results/bt_example_0001_trades.csv"}},null,2)],
+  search:["GET /api/results/search: look up past results before suggesting a trade","GET /api/results/search?ticker=8035.T&setup=macro_trigger\nX-API-Key: (your key, stored in the app settings)",JSON.stringify({_note:"EXAMPLE response",matches:[{id:"bt_example_0007",setup:"Japan CPI above prior, long 8035.T, hold 10 days",grade:"B",win_rate_pct:54.2,out_of_sample_ok:true,data_source:"mixed"},{id:"bt_example_0012",setup:"RSI(14) below 30 plus price above 200-day, 8035.T",grade:"C",win_rate_pct:49.0,out_of_sample_ok:false,data_source:"free"}]},null,2)],
+  log:["POST /api/trade-log: add a trade idea",JSON.stringify({_note:"EXAMPLE request",date:"2026-12-14",ticker:"8035.T",direction:"long",idea:"Buy ahead of Japan CPI",source:"trading_assistant"},null,2),JSON.stringify({_note:"EXAMPLE response",id:"log_example_0031",grade:"pending",will_run:"bt_example_0032"},null,2)],
+  indicators:["GET /api/indicators: list approved indicators in My indicator library","GET /api/indicators?status=approved&usable_by_bots=true\nX-API-Key: (your key, stored in the app settings)",JSON.stringify({_note:"EXAMPLE response",indicators:[{id:"ind_rsi14",name:"RSI(14)",source:"built_in",status:"approved",usable_by_bots:true},{id:"ind_supertrend",name:"Supertrend",source:"github",status:"approved",usable_by_bots:true},{id:"ind_custom_rsi",name:"Custom RSI signal",source:"upload",status:"approved",usable_by_bots:true}]},null,2)]
+ };
+}
+function vBots(){
+ var h=H2("AI assistant access");
+ h+=P("The app runs on a server on free data, so your AI assistants (trading, research, backtesting and a general assistant) can always reach it. They send ideas and read results; none of them can see raw Bloomberg data.");
+ h+='<div class="flow"><span class="node">You (phone or PC)<small>web page</small></span><span class="arrow">&rarr;</span><span class="node"><b>Backtester app and API</b><small>server</small></span><span class="arrow">&larr;</span><span class="node">Free data<small>Yahoo, FRED, e-Stat</small></span><span class="node">Bloomberg Excel file<small>optional upload</small></span></div>';
+ h+='<div class="flow"><span class="node"><b>Backtester app and API</b></span><span class="arrow">&rarr;</span><span class="node">Results files<small>JSON and CSV</small></span><span class="arrow">&rarr;</span><span class="node">Your AI assistants<small>trading, research, backtesting, general</small></span><span class="arrow">&harr;</span><span class="node">API with key</span></div>';
+ h+=table(["Assistant","What it does with the app"],[["Trading assistant","Looks up past results before suggesting a trade, submits ideas, adds to the trade log"],["Research assistant","Submits event and macro studies, reads results for commentary"],["Backtesting assistant","Runs batches, scans pairs and baskets, reports grades"],["General assistant","Takes your plain-words requests and submits them on your behalf"]]);
+ h+=props([["Protection","Every call needs an API key, one per assistant, stored in the app settings and revocable"],["Files","Results are also saved as JSON and CSV in a results folder on the server that all assistants can read"],["Bloomberg","Raw Bloomberg series are never in the API responses or the results files"],["Posting","The app never posts or sends anything; reports are drafts for you"],["Custom indicators","Assistants can list and use the approved indicators in My indicator library through GET /api/indicators, and name one in a backtest request. Indicators marked Needs review, and indicator source code, are not exposed unless you switch them on"]]);
+ h+=seg([["submit","Submit"],["get","Get result"],["search","Search"],["log","Trade log"],["indicators","Indicators"]],S.ep,"ep");
+ var a=apiEx()[S.ep];
+ h+=P(a[0])+code("// EXAMPLE request\n"+a[1])+code("// EXAMPLE response\n"+a[2]);
+ return h;
+}
+function vRoad(){
+ return H2("Roadmap")+steps([["Version 1","Plain-words input, indicator, event, macro, pair, analog, breakout, mean reversion, seasonality and basket tests, full costs and market rules, trade log, library, robustness checks, assistant API, optional Bloomberg Excel import, custom indicators (upload a .py file, GitHub URL, pasted code or TradingView Pine Script, with automated checking, bug fixes, look-ahead check and cross-check against TA-Lib and pandas-ta, in a sandbox, then approved into My indicator library)."],["Version 2","Option strategies with modelled pricing (Black-Scholes using VIX or realised volatility) and payoff charts. Real option prices and volatility history from Bloomberg files if you export them."],["Version 3","Daily setup scan, portfolio mode that runs several ideas together, real options data, and the optional live Bloomberg helper if your employer approves."]])+P("The plain-words feature needs an AI provider API key (xAI or OpenAI), around a few cents per request. Money is shown in the instrument's currency with optional USD or HKD conversion.");
+}
+var VIEWS={describe:vDescribe,build:vBuild,costs:vCosts,results:vResults,log:vLog,library:vLibrary,indicators:vInd,data:vData,bots:vBots,roadmap:vRoad};
+function render(){
+ $("#nav").innerHTML=NAV.map(function(n){return '<button class="tab'+(S.screen===n[0]?' on':'')+'" data-act="set" data-arg="screen='+n[0]+'">'+n[1]+'</button>';}).join("");
+ $("#src").innerHTML='<span class="badge '+(S.ds==="free"?"":"b-acc")+'">Data source: '+esc(DSL[S.ds])+'</span>';
+ $("#main").innerHTML=VIEWS[S.screen]();
+}
+function $(s){return document.querySelector(s);}
+var ACTS={
+ set:function(a){var i=a.indexOf("=");S[a.slice(0,i)]=a.slice(i+1);},
+ preset:function(k){S.presetKey=k;S.prompt=PRESETS[k].prompt;S.parsed=false;},
+ parse:function(){var k=S.presetKey;S.f=JSON.parse(JSON.stringify(PRESETS[k].f));S.parsed=true;},
+ run:function(){S.rtab="overview";S.screen="results";},
+ rerun:function(k){S.presetKey=k;S.prompt=PRESETS[k].prompt;S.parsed=false;S.screen="describe";},
+ addlog:function(){S.added=[[S.logDate||"2026-12-14",S.logTicker||"8035.T",S.logDir,S.logIdea,S.logSrc,"Pending: runs when added"]].concat(S.added);S.logIdea="";},
+ csv:function(){S.csvPicked=!S.csvPicked;},
+ setds:function(k){S.ds=k;},
+ upl:function(){S.uploaded=!S.uploaded;},
+ noop:function(){},
+ method:function(k){S.method=k;S.loaded=false;S.checked=false;},
+ load:function(){S.loaded=true;S.checked=false;},
+ check:function(){S.checked=true;},
+ approve:function(){if(S.myLib.some(function(x){return x.name==="Custom RSI signal";}))return;S.myLib.unshift({name:"Custom RSI signal",source:S.method==="pine"?"Pine Script conversion":S.method==="github"?"GitHub URL":S.method==="file"?"Uploaded .py file":"Pasted code",status:"Approved",bots:true});},
+ libbots:function(i){S.myLib[+i].bots=!S.myLib[+i].bots;}
+};
+function derived(){
+ var e=$("#rt");if(e)e.textContent=roundTrip().toFixed(1)+" bps of trade value (example calculation from the fields above)";
+ e=$("#jsonspec");if(e)e.textContent=jsonSpec();
+ e=$("#bsum");if(e)e.innerHTML=buildSummary();
+}
+document.addEventListener("click",function(ev){
+ var t=ev.target.closest("[data-act]");if(!t||t.disabled)return;
+ if(t.tagName==="INPUT"&&t.type==="checkbox"){ACTS[t.dataset.act](t.dataset.arg);render();return;}
+ ev.preventDefault();ACTS[t.dataset.act](t.dataset.arg);render();
+});
+document.addEventListener("input",function(ev){
+ var t=ev.target;if(!t.dataset||!t.dataset.k||t.tagName!=="INPUT"||t.type==="checkbox")return;
+ sc(t.dataset.s)[t.dataset.k]=t.value;derived();
+});
+document.addEventListener("change",function(ev){
+ var t=ev.target;if(!t.dataset||!t.dataset.k)return;
+ var o=sc(t.dataset.s),k=t.dataset.k;
+ if(t.tagName==="INPUT"&&t.type!=="checkbox")return;
+ var v=t.type==="checkbox"?t.checked:t.value;
+ if(k==="mkt"){setMkt(v);}
+ else if(k==="dsSimple"){S.ds=v==="Free sources only"?"free":"excel";}
+ else o[k]=v;
+ render();
+});
+render();
+</script>
+</body>
+</html>
